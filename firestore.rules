@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Reglas de seguridad de Comandas La 53.
+// IMPORTANTE: cambia dueno@tucorreo.com por el correo del dueño
+// (el mismo de OWNER_EMAIL en firebase-config.js).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner() {
+      return signedIn() && request.auth.token.email == 'greenyndj@gmial.com';
+    }
+
+    // Pedidos: los ve y los mueve todo el personal con usuario
+    match /orders/{id} {
+      allow read, write: if signedIn();
+    }
+
+    // Menú y domiciliarios: todo el personal con usuario
+    match /config/menu {
+      allow read, write: if signedIn();
+    }
+    match /config/domis {
+      allow read, write: if signedIn();
+    }
+
+    // Verificador de la clave para editar/eliminar pedidos:
+    // todos lo leen, solo el dueño lo cambia
+    match /config/autoriza {
+      allow read: if signedIn();
+      allow write: if isOwner();
+    }
+
+    // Caja: gastos, facturas y la clave. Solo el dueño
+    match /gastos/{id} {
+      allow read, write: if isOwner();
+    }
+    match /secreto/{id} {
+      allow read, write: if isOwner();
+    }
+
+    // Todo lo demás queda cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
