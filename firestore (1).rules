@@ -1,0 +1,71 @@
+rules_version = '2';
+
+// Reglas de seguridad de Comandas La 53.
+// Correo del dueño: greenyndj@gmail.com (debe ser el mismo de OWNER_EMAIL en firebase-config.js).
+// El dueño siempre es administrador. Los demás roles se asignan en la app:
+// Cuentas → Ajustes → Usuarios y roles (se guardan en la colección "roles").
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function email() { return request.auth.token.email; }
+    function isOwner() { return signedIn() && email() == 'greenyndj@gmail.com'; }
+    function hasRole() { return signedIn() && exists(/databases/$(database)/documents/roles/$(email())); }
+    function rol() { return get(/databases/$(database)/documents/roles/$(email())).data.rol; }
+    function isAdmin() { return isOwner() || (hasRole() && rol() == 'admin'); }
+    // Personal: cualquier cuenta con rol (administrador, mesero o cocina)
+    function isStaff() { return isOwner() || hasRole(); }
+
+    // Roles: cada quien puede leer el suyo; solo el administrador los asigna
+    match /roles/{correo} {
+      allow read: if signedIn() && (correo == email() || isAdmin());
+      allow write: if isAdmin();
+    }
+
+    // Pedidos: los toma el mesero, los mueve la cocina, los administra el administrador
+    match /orders/{id} {
+      allow read, create, update: if isStaff();
+    }
+
+    // Menú, promociones, domiciliarios y recetas: todos los leen, solo el administrador los cambia
+    match /config/menu    { allow read: if isStaff(); allow write: if isAdmin(); }
+    match /config/promos  { allow read: if isStaff(); allow write: if isAdmin(); }
+    match /config/domis   { allow read: if isStaff(); allow write: if isAdmin(); }
+    match /config/recetas { allow read: if isStaff(); allow write: if isAdmin(); }
+
+    // Verificador de la clave para Caja, Inventario y editar/eliminar pedidos
+    match /config/autoriza { allow read: if isStaff(); allow write: if isAdmin(); }
+
+    // Inventario: cada pedido descuenta existencias desde el equipo que lo toma
+    // (el personal solo puede cambiar la cantidad); lo demás, solo el administrador
+    match /inventario/{id} {
+      allow read: if isStaff();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s']));
+    }
+    // Historial de movimientos: todos registran, solo el administrador lo consulta o corrige
+    match /movimientos/{id} {
+      allow create: if isStaff();
+      allow read, update, delete: if isAdmin();
+    }
+
+    // Cuentas (antes app Caja La 53) y Caja del día: solo administrador
+    match /cx_ventas/{id}       { allow read, write: if isAdmin(); }
+    match /cx_facturas/{id}     { allow read, write: if isAdmin(); }
+    match /cx_gastos/{id}       { allow read, write: if isAdmin(); }
+    match /cx_obligaciones/{id} { allow read, write: if isAdmin(); }
+    match /cx_semanas/{id}      { allow read, write: if isAdmin(); }
+    match /cx_config/{id}       { allow read, write: if isAdmin(); }
+
+    // Gastos antiguos de la Caja del día (se pasan solos a Cuentas) y la clave
+    match /gastos/{id}  { allow read, write: if isAdmin(); }
+    match /secreto/{id} { allow read, write: if isAdmin(); }
+
+    // Todo lo demás queda cerrado
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
