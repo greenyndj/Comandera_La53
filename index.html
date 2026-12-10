@@ -104,6 +104,40 @@ td small{color:var(--mut);display:block}.tbtn{min-height:38px;padding:0 12px;fon
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:#151515;color:#fff;padding:14px 22px;border-radius:12px;font-weight:600;transition:transform .25s;z-index:9;max-width:92vw}
 .toast{pointer-events:none;opacity:0;transition:transform .25s,opacity .2s}.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
 .scroll{overflow-x:auto}
+.watag{display:flex;align-items:center;gap:8px;background:#e7f8ee;color:#0f5a2f;border-radius:10px;padding:6px 6px 6px 12px;font-weight:600;font-size:15px;margin:0 0 10px}.watag span{flex:1}.watag button{min-height:34px;padding:0 10px;background:transparent;border:1.5px solid #9fd8b6;color:inherit;font-size:14px}
+.wa{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:16px;height:calc(100vh - 150px);min-height:460px}
+.wa-list{display:flex;flex-direction:column;gap:10px;min-height:0}
+.wa-lh{display:flex;align-items:center;gap:10px}.wa-lh h2{font-size:30px;flex:1}.wa-lh button{min-height:38px}
+#wa-chats{overflow:auto;flex:1;display:flex;flex-direction:column;gap:4px}
+.wa-it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;min-height:62px;font-weight:400}
+.wa-it.on{border-color:#25a35a;background:light-dark(#eefaf2,#16261c)}
+.wa-it b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wa-it time{font-size:13px;color:var(--mut);text-align:right}
+.wa-it span{color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wa-it i{font-style:normal;background:#25a35a;color:#fff;border-radius:999px;font-size:13px;font-weight:700;min-width:22px;line-height:22px;text-align:center;padding:0 6px;justify-self:end}
+.wa-chat{display:flex;flex-direction:column;min-height:0;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:light-dark(#f7f3ee,#181818)}
+.wa-empty{margin:auto;max-width:420px;text-align:center;color:var(--mut);padding:24px}.wa-empty h3{color:var(--ink);font-size:26px;margin-bottom:8px}
+.wa-ch{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg);border-bottom:1.5px solid var(--line);flex-wrap:wrap}
+.wa-back{display:none;background:transparent;font-size:30px;line-height:1;padding:0 8px;min-height:40px}
+.wa-who{flex:1;display:flex;flex-direction:column;min-width:140px}.wa-who b{font-size:18px}.wa-who span{color:var(--mut);font-size:14px}
+.wa-acts{display:flex;gap:8px}.wa-acts button{min-height:40px}
+.wa-msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:6px}
+.wb{max-width:min(78%,520px);padding:8px 12px 6px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.wb.wi{align-self:flex-start;background:var(--bg);border-top-left-radius:4px}
+.wb.wo{align-self:flex-end;background:light-dark(#dcf7e3,#1d3a28);border-top-right-radius:4px}
+.wb small{display:block;font-size:12px;color:var(--mut);text-align:right;margin-top:2px;white-space:normal}
+.wb small .ok{color:#1d7fd1}.wb .wer{display:block;color:var(--red);font-size:13px;font-weight:600;white-space:normal;margin-top:4px}
+.wb a{color:#1d7fd1;font-weight:600}
+.wday{align-self:center;font-size:13px;color:var(--mut);background:var(--bg);border-radius:999px;padding:2px 12px;margin:6px 0}
+.wa-win{margin:0;padding:8px 14px;background:#fff1c7;color:#5a3d00;font-size:14px}
+.wa-quick{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;scrollbar-width:none}.wa-quick:empty{display:none}
+.wa-quick button{flex:none;min-height:34px;padding:0 12px;font-size:14px;font-weight:500;background:var(--bg);border:1.5px solid var(--line);border-radius:999px}
+.wa-comp{display:flex;gap:8px;padding:10px;align-items:flex-end}.wa-comp textarea{resize:none;max-height:140px;min-height:46px;border-radius:14px}.wa-comp button{min-height:46px}
+@media(max-width:720px){
+  .wa{grid-template-columns:minmax(0,1fr);height:calc(100vh - 150px - env(safe-area-inset-bottom))}
+  .wa .wa-chat{display:none}.wa.open .wa-chat{display:flex}.wa.open .wa-list{display:none}
+  .wa-back{display:block}.wa-acts{flex:1 1 100%}.wa-acts button{flex:1}
+  .wb{max-width:88%}
+}
 .mod{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:8;padding:12px}
 .mod.on{display:flex}
 .mbox{background:var(--bg);border-radius:16px;padding:20px;width:min(540px,100%);max-height:92vh;overflow:auto;border-top:8px solid var(--red)}
@@ -513,6 +547,7 @@ button,a,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation
     <a href="#pedidos" data-v="pedidos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v16l-3-2-2 2-2-2-2 2-2-2-3 2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6"/></svg><span class="lf">Tomar pedido</span><span class="ls">Pedido</span></a>
     <a href="#cocina" data-v="cocina"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10v3H7z"/><path d="M7 18v-4.5A4 4 0 0 1 8 6a4.5 4.5 0 0 1 8 0 4 4 0 0 1 1 7.5V18"/></svg><span class="lf">Cocina</span><span class="ls">Cocina</span><span class="n" id="n-coc" hidden></span></a>
     <a href="#despacho" data-v="despacho"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l-2-7H9M13 10h3l2 7M5 10h4"/></svg><span class="lf">Despacho</span><span class="ls">Despacho</span><span class="n" id="n-lis" hidden></span></a>
+    <a href="#whatsapp" data-v="whatsapp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .8a4 4 0 0 1-2.1-2.1l.8-1-1-2z"/></svg><span class="lf">WhatsApp</span><span class="ls">WhatsApp</span><span class="n" id="n-wa" hidden></span></a>
     <a href="#caja" data-v="caja"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="14.5" r="1.3"/></svg><span class="lf">Caja</span><span class="ls">Caja</span></a>
     <a href="#cuentas" data-v="cuentas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="lf">Cuentas</span><span class="ls">Cuentas</span></a>
     <a href="#inventario" data-v="inventario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5z"/><path d="M3 7.5v9L12 21l9-4.5v-9"/><path d="M12 12v9"/></svg><span class="lf">Inventario</span><span class="ls">Inventario</span><span class="n" id="n-inv" hidden></span></a>
@@ -534,6 +569,7 @@ button,a,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation
     <aside class="ticket" aria-label="Pedido actual">
       <h2 id="t-title">Pedido nuevo</h2>
       <p class="editing" id="t-edit" hidden></p>
+      <p class="watag" id="t-wa" hidden><span></span><button type="button" id="t-wa-x" aria-label="Quitar enlace con WhatsApp">Quitar</button></p>
       <div class="seg" role="group" aria-label="Tipo de pedido">
         <button data-tipo="mesa" class="on">En mesa</button>
         <button data-tipo="llevar">Para llevar</button>
@@ -673,6 +709,28 @@ button,a,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation
 
 <section class="view" id="v-cuentas"><div id="cx-root"><p class="note">Cargando cuentas…</p></div></section>
 
+<section class="view" id="v-whatsapp">
+  <div class="wa" id="wa">
+    <aside class="wa-list">
+      <div class="wa-lh"><h2>WhatsApp</h2><button class="ghost" id="wa-cfgbtn" type="button">Ajustes</button></div>
+      <input id="wa-q" type="search" placeholder="Buscar nombre o número" aria-label="Buscar conversación">
+      <div id="wa-chats" role="list"></div>
+    </aside>
+    <div class="wa-chat">
+      <div class="wa-empty" id="wa-empty"></div>
+      <header class="wa-ch" id="wa-ch" hidden>
+        <button class="wa-back" id="wa-back" type="button" aria-label="Volver a la lista">‹</button>
+        <div class="wa-who"><b id="wa-name"></b><span id="wa-tel"></span></div>
+        <div class="wa-acts"><button class="ghost" id="wa-carta" type="button">Enviar carta</button><button class="prim" id="wa-pedido" type="button">Crear pedido</button></div>
+      </header>
+      <div class="wa-msgs" id="wa-msgs" aria-live="polite"></div>
+      <p class="wa-win" id="wa-win" hidden></p>
+      <div class="wa-quick" id="wa-quick"></div>
+      <form class="wa-comp" id="wa-comp" hidden><textarea id="wa-txt" rows="1" placeholder="Escribe un mensaje" aria-label="Mensaje"></textarea><button class="prim" id="wa-send">Enviar</button></form>
+    </div>
+  </div>
+</section>
+
 <section class="view" id="v-sinrol">
   <div class="lock">
     <img class="logo" src="logo.png" alt="">
@@ -748,6 +806,23 @@ button,a,.chip{-webkit-tap-highlight-color:transparent;touch-action:manipulation
     <div id="iv-fn" style="margin-top:10px"><label for="iv-mnota">Nota (opcional)</label><input id="iv-mnota" autocomplete="off" placeholder="Ej. compra a proveedor, se dañó, consumo del personal"></div>
     <p id="iv-merr" role="alert" style="color:var(--red);font-weight:600;min-height:1.3em;margin:8px 0 0"></p>
     <div class="mfoot"><button class="ghost" type="button" id="iv-mcancel">Cancelar</button><button class="prim" type="submit" id="iv-mok">Guardar</button></div>
+  </form>
+</div>
+<div class="mod" id="wamod" role="dialog" aria-modal="true" aria-labelledby="wa-ctitle">
+  <form class="mbox" id="wa-cform" novalidate>
+    <h3 id="wa-ctitle">Ajustes de WhatsApp</h3>
+    <p class="note">Puedes usar {nombre}, {num}, {total}, {domiciliario} y {productos}: se reemplazan solos.</p>
+    <label class="chk"><input type="checkbox" id="wc-sa"> Saludo automático cuando un cliente escribe</label>
+    <textarea id="wc-s" rows="3" aria-label="Texto del saludo"></textarea>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="wc-sm"> Enviar la carta con precios junto al saludo</label>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="wc-ra"> Avisar al cliente cuando su pedido entra a cocina</label>
+    <textarea id="wc-r" rows="2" aria-label="Texto del aviso de pedido recibido"></textarea>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="wc-ca"> Avisar cuando el domicilio sale (al despacharlo)</label>
+    <textarea id="wc-c" rows="2" aria-label="Texto del aviso de domicilio en camino"></textarea>
+    <label for="wc-q" style="margin-top:14px">Respuestas rápidas (una por línea)</label>
+    <textarea id="wc-q" rows="4"></textarea>
+    <p class="err" id="wc-err" role="alert"></p>
+    <div class="mfoot"><button class="prim" type="submit">Guardar ajustes</button><button class="ghost" type="button" id="wc-cancel">Cancelar</button></div>
   </form>
 </div>
 <div class="mod" id="retmod" role="dialog" aria-modal="true" aria-labelledby="rt-title">
@@ -1037,6 +1112,7 @@ function setTipo(t){tipo=t;$$('.seg button').forEach(b=>b.classList.toggle('on',
   renderCart()}
 let editing=null;
 function startEdit(o){
+  setWaPed(null);
   editing={id:o.id,num:o.num,estado:o.estado,lock:o.estado==='listo'||o.estado==='entregado',origItems:o.items||[],orig:JSON.stringify(o.items||[]),t:o.t||{},invq:o.invq&&typeof o.invq==='object'?o.invq:null};
   const m=getMenu();
   cart=(o.items||[]).map(i=>{const p=m.find(x=>x.n===i.n);return{id:i.id||(p?p.id:'x-'+i.n),n:i.n,p:Number(i.p)||0,q:Number(i.q)||1,sin:Array.isArray(i.sin)?[...i.sin]:[],nota:i.nota||'',...(i.inc?{inc:i.inc}:{})}});
@@ -1068,7 +1144,7 @@ async function send(){
   }
   if(!editing&&!turnoId){toast('No hay turno abierto. Ábrelo para tomar pedidos.');if(puedeTurno())openTurnoDlg();return}
   const o={num:Math.max(0,...orders.map(x=>Number(x.num)||0))+1,turno:turnoId,jornada:turnoAct?turnoAct.fecha:ymd(new Date()),tipo,mesa:tipo==='mesa'?v('#f-mesa'):'',cliente:v('#f-cli'),tel:tipo==='domicilio'?v('#f-tel'):'',dir:tipo==='domicilio'?v('#f-dir'):'',domiciliario:tipo==='domicilio'?$('#f-domi').value:'',
-    items:cart.map(l=>({id:l.id,n:l.n,q:l.q,p:l.p,sin:l.sin,nota:l.nota,...(l.inc?{inc:l.inc}:{})})),subtotal:sub,envio:env,total:sub+env,pago,pagos,nota:v('#f-nota'),estado:'nuevo',creado:now,t:{nuevo:now},invq:needFor(cart)};
+    ...(waPed&&!editing?{wa:waPed.id}:{}),items:cart.map(l=>({id:l.id,n:l.n,q:l.q,p:l.p,sin:l.sin,nota:l.nota,...(l.inc?{inc:l.inc}:{})})),subtotal:sub,envio:env,total:sub+env,pago,pagos,nota:v('#f-nota'),estado:'nuevo',creado:now,t:{nuevo:now},invq:needFor(cart)};
   if(editing){
     const ed=editing,patch={...o};['num','estado','creado','t','turno','jornada'].forEach(k=>delete patch[k]);patch.editado=now;
     if(ed.lock){patch.items=ed.origItems;delete patch.invq;ed.invq=null}
@@ -1081,7 +1157,7 @@ async function send(){
     b.disabled=false;editUI();return;
   }
   const b=$('#send');b.disabled=true;b.textContent='Enviando…';
-  if(await addOrder(o)){if(Object.keys(o.invq).length)applyInv(negq(o.invq),{tipo:'pedido',num:o.num});toast('Pedido #'+o.num+' enviado a cocina'+aviso);if($('#f-print').checked)printTicket(o);cart=[];['#f-mesa','#f-cli','#f-tel','#f-dir','#f-nota','#f-domi','#mx-v1'].forEach(i=>$(i).value='');$('#f-pago').value=tipo==='mesa'?'Pendiente':'Efectivo';renderCart()}
+  if(await addOrder(o)){if(Object.keys(o.invq).length)applyInv(negq(o.invq),{tipo:'pedido',num:o.num});toast('Pedido #'+o.num+' enviado a cocina'+aviso+(o.wa&&waCfg.recibidoActivo!==false?' · se avisará al cliente por WhatsApp':''));if(o.wa)setWaPed(null);if($('#f-print').checked)printTicket(o);cart=[];['#f-mesa','#f-cli','#f-tel','#f-dir','#f-nota','#f-domi','#mx-v1'].forEach(i=>$(i).value='');$('#f-pago').value=tipo==='mesa'?'Pendiente':'Efectivo';renderCart()}
   b.disabled=false;b.textContent='Enviar a cocina';
 }
 
@@ -1456,10 +1532,100 @@ function renderMenu(){
   $$('#mlist textarea').forEach(fitTa);
 }
 
+/* ---------- WhatsApp ---------- */
+const WA_DEF={saludoActivo:false,saludo:'¡Hola {nombre}! 👋 Gracias por escribir a Comidas Rápidas La 53. Cuéntanos qué quieres pedir y la dirección de entrega.',saludoMenu:true,recibidoActivo:true,recibido:'✅ ¡Recibimos tu pedido #{num}! Total: {total}. Ya lo estamos preparando.',caminoActivo:true,camino:'🛵 Tu pedido #{num} va en camino con {domiciliario}. ¡Buen provecho!',rapidas:['¿Me regalas la dirección completa y el barrio?','¿Cómo vas a pagar: efectivo, Nequi o transferencia?','¡Tu pedido ya va en camino! 🛵','¡Gracias por tu compra! 🙌']};
+let waChats=[],waCfg={...WA_DEF},waSel=null,waMsgs=[],waMsgUnsub=null,waPed=null,waQ='',waLoaded=false,waUnread=-1,waOpenM=false,waSeenId='';
+const waTel=w=>{w=String(w||'');return w.length===12&&w.startsWith('57')?w.slice(2):w};
+const waTelFmt=w=>{const t=waTel(w);return t.length===10?t.slice(0,3)+' '+t.slice(3,6)+' '+t.slice(6):'+'+t};
+const waName=c=>c&&(c.nombre||waTelFmt(c.wa||c.id))||'';
+const waHora=ts=>{if(!ts)return '';const d=new Date(ts),h=new Date();return ymd(d)===ymd(h)?d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}):d.toLocaleDateString('es-CO',{day:'numeric',month:'short'})};
+function subWa(){
+  if(!db||local)return;
+  let q=db.collection('wa_chats').orderBy('ultimoTs','desc');if(q.limit)q=q.limit(80);
+  q.onSnapshot(s=>{waChats=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.ultimoTs||0)-(a.ultimoTs||0));waLoaded=true;
+    const tot=waChats.reduce((a,c)=>a+(Number(c.noLeidos)||0),0);if(waUnread>=0&&tot>waUnread)beep();waUnread=tot;render()},()=>{waLoaded=true;render()});
+  db.doc('config/whatsapp').onSnapshot(d=>{waCfg={...WA_DEF,...(d.exists?d.data():{})};if(view()==='whatsapp')renderWa()},()=>{});
+}
+function waBadge(){const n=waChats.reduce((a,c)=>a+(Number(c.noLeidos)||0),0),b=$('#n-wa');b.hidden=!n;b.textContent=n>99?'99+':n}
+function waOpen(id){
+  waSel=id;waMsgs=[];waSeenId='';if(waMsgUnsub){try{waMsgUnsub()}catch(e){}}waMsgUnsub=null;
+  $('#wa').classList.add('open');
+  if(db&&!local)waMsgUnsub=db.collection('wa_msgs').where('chat','==',id).onSnapshot(s=>{if(waSel!==id)return;waMsgs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0)).slice(-300);renderWa()},()=>{});
+  renderWa();setTimeout(()=>{if(!matchMedia('(max-width:720px)').matches)$('#wa-txt').focus()},30);
+}
+function waMarkRead(){const c=waChats.find(x=>x.id===waSel);if(c&&Number(c.noLeidos)>0&&view()==='whatsapp'&&document.visibilityState!=='hidden'){c.noLeidos=0;db.doc('wa_chats/'+c.id).update({noLeidos:0}).catch(()=>{})}}
+const WST={pendiente:'🕓',enviado:'✓',entregado:'✓✓',leido:'<span class="ok">✓✓</span>',error:'⚠'};
+function waBubble(m){
+  const out=m.dir==='out',t=esc(m.texto||'');
+  const mapa=m.loc&&isFinite(m.loc.lat)?` · <a href="https://www.google.com/maps?q=${encodeURIComponent(m.loc.lat+','+m.loc.lng)}" target="_blank" rel="noopener">Ver en el mapa</a>`:'';
+  const quien=out?(m.por==='auto'?'Automático · ':m.por==='celular'?'Desde el celular · ':''):'';
+  return `<div class="wb ${out?'wo':'wi'}">${t}${mapa}<small>${quien}${esc(new Date(m.ts||Date.now()).toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'}))}${out?' '+(WST[m.estado]||''):''}</small>${out&&m.estado==='error'?`<span class="wer">No se envió: ${esc(m.error||'error de WhatsApp')}</span>`:''}</div>`;
+}
+function renderWa(){
+  const q=waQ.trim().toLowerCase(),list=q?waChats.filter(c=>(c.nombre||'').toLowerCase().includes(q)||String(c.wa||c.id).includes(q.replace(/\D/g,'')||'§')):waChats;
+  $('#wa-cfgbtn').hidden=rol!=='admin';
+  $('#wa-chats').innerHTML=list.length?list.map(c=>`<button class="wa-it${c.id===waSel?' on':''}" data-wachat="${esc(c.id)}" role="listitem"><b>${esc(waName(c))}</b><time>${esc(waHora(c.ultimoTs))}</time><span>${c.ultimoDir==='out'?'Tú: ':''}${esc(c.ultimo||'')}</span>${Number(c.noLeidos)>0?`<i>${esc(c.noLeidos)}</i>`:'<span></span>'}</button>`).join(''):`<p class="note">${!waLoaded?'Cargando…':q?'Sin resultados.':'Todavía no hay conversaciones.'}</p>`;
+  const c=waChats.find(x=>x.id===waSel);
+  $('#wa').classList.toggle('open',!!c&&waOpenM);
+  $('#wa-empty').hidden=!!c;$('#wa-ch').hidden=$('#wa-comp').hidden=!c;$('#wa-msgs').hidden=!c;
+  if(!c){$('#wa-win').hidden=true;$('#wa-quick').innerHTML='';
+    $('#wa-empty').innerHTML=waChats.length?'<h3>Elige una conversación</h3><p>Los mensajes que te escriban por WhatsApp aparecen a la izquierda. Desde aquí respondes y conviertes el chat en un pedido.</p>'
+      :rol==='admin'?'<h3>Aún no llegan mensajes</h3><p>Cuando conectes tu número (guía «WhatsApp» en el README), los chats de tus clientes aparecerán aquí al instante.</p>':'<h3>Aún no llegan mensajes</h3><p>Aquí aparecerán los chats de WhatsApp de los clientes.</p>';return}
+  $('#wa-name').textContent=waName(c);$('#wa-tel').textContent=c.nombre?waTelFmt(c.wa||c.id):'Cliente de WhatsApp';
+  const box=$('#wa-msgs'),abajo=box.scrollHeight-box.scrollTop-box.clientHeight<60||waSeenId!==c.id;
+  let dia='';box.innerHTML=waMsgs.length?waMsgs.map(m=>{const d=ymd(new Date(m.ts||Date.now()));const sep=d!==dia?`<span class="wday">${esc(d===ymd(new Date())?'Hoy':new Date(m.ts).toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long'}))}</span>`:'';dia=d;return sep+waBubble(m)}).join(''):'<p class="note" style="margin:auto">Cargando mensajes…</p>';
+  if(abajo){box.scrollTop=box.scrollHeight;waSeenId=c.id}
+  const vence=c.ultimoIn?(c.ultimoIn+24*3600e3-Date.now()):-1,cerrada=vence<=0;
+  $('#wa-win').hidden=!cerrada;$('#wa-win').textContent=c.ultimoIn?'Pasaron más de 24 horas desde el último mensaje del cliente: WhatsApp no deja escribirle desde aquí hasta que vuelva a escribir. Si necesitas contactarlo, hazlo desde el celular.':'Este cliente aún no ha escrito: WhatsApp solo deja responder a clientes que escribieron en las últimas 24 horas.';
+  $('#wa-send').disabled=$('#wa-carta').disabled=cerrada;
+  const r=Array.isArray(waCfg.rapidas)?waCfg.rapidas:WA_DEF.rapidas;$('#wa-quick').innerHTML=cerrada?'':r.filter(Boolean).map((x,i)=>`<button type="button" data-waq="${i}">${esc(x)}</button>`).join('');
+  waMarkRead();
+}
+async function waSend(texto){
+  const c=waChats.find(x=>x.id===waSel);texto=String(texto||'').trim();if(!c||!texto)return false;
+  if(!db||local){toast('WhatsApp necesita la conexión con Firebase.');return false}
+  try{await db.collection('wa_msgs').add({chat:c.id,dir:'out',tipo:'text',texto:texto.slice(0,4096),estado:'pendiente',por:myEmail,ts:Date.now()});return true}
+  catch(e){toast(/permission/.test(String(e&&e.code))?'Firebase no deja enviar: publica las reglas nuevas (ver README).':'No se pudo enviar el mensaje.');return false}
+}
+function waCartaTexto(){
+  const m=getMenu(),g={};m.forEach(p=>{(g[p.c||'Otros']=g[p.c||'Otros']||[]).push(p)});
+  let t='📋 *Nuestra carta*\n'+Object.keys(g).map(c=>'\n*'+c+'*\n'+g[c].map(p=>'• '+p.n+' — '+fmt(p.p)).join('\n')).join('\n');
+  const pr=promosHoy();if(pr.length)t+='\n\n🔥 *Promos de hoy*\n'+pr.map(x=>'• '+x.n+' — '+fmt(x.p)+(x.inc?' ('+x.inc+')':'')).join('\n');
+  return t+'\n\nEscríbenos qué quieres y tu dirección 🙌';
+}
+function setWaPed(c){waPed=c?{id:c.id,nombre:waName(c)}:null;const t=$('#t-wa');t.hidden=!waPed;if(waPed)t.querySelector('span').textContent='Pedido de WhatsApp · '+waPed.nombre}
+function waCrearPedido(){
+  const c=waChats.find(x=>x.id===waSel);if(!c)return;
+  if(editing){toast('Termina o cancela la edición del pedido antes de crear uno desde WhatsApp.');location.hash='#pedidos';return}
+  location.hash='#pedidos';setTipo('domicilio');
+  $('#f-cli').value=c.nombre||'';$('#f-tel').value=waTel(c.wa||c.id);
+  if(c.loc&&!$('#f-dir').value.trim())$('#f-dir').value=[c.loc.dir||c.loc.nombre,isFinite(c.loc.lat)?'https://maps.google.com/?q='+c.loc.lat+','+c.loc.lng:''].filter(Boolean).join(' · ');
+  setWaPed(c);render();window.scrollTo(0,0);toast('Agrega los productos y envía el pedido a cocina');
+}
+function openWaCfg(){const a=waCfg;$('#wc-sa').checked=!!a.saludoActivo;$('#wc-s').value=a.saludo||'';$('#wc-sm').checked=a.saludoMenu!==false;$('#wc-ra').checked=a.recibidoActivo!==false;$('#wc-r').value=a.recibido||'';$('#wc-ca').checked=a.caminoActivo!==false;$('#wc-c').value=a.camino||'';$('#wc-q').value=(Array.isArray(a.rapidas)?a.rapidas:WA_DEF.rapidas).join('\n');$('#wc-err').textContent='';$('#wamod').classList.add('on')}
+const closeWaCfg=()=>$('#wamod').classList.remove('on');
+$('#wa-cform').addEventListener('submit',async e=>{e.preventDefault();
+  const d={saludoActivo:$('#wc-sa').checked,saludo:$('#wc-s').value.trim()||WA_DEF.saludo,saludoMenu:$('#wc-sm').checked,recibidoActivo:$('#wc-ra').checked,recibido:$('#wc-r').value.trim()||WA_DEF.recibido,caminoActivo:$('#wc-ca').checked,camino:$('#wc-c').value.trim()||WA_DEF.camino,rapidas:$('#wc-q').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,12)};
+  try{await db.doc('config/whatsapp').set(d);waCfg={...WA_DEF,...d};closeWaCfg();toast('Ajustes de WhatsApp guardados');renderWa()}catch(x){$('#wc-err').textContent=/permission/.test(String(x&&x.code))?'Firebase no deja guardar: publica las reglas nuevas (ver README).':'No se pudo guardar. Intenta de nuevo.'}});
+$('#wc-cancel').addEventListener('click',closeWaCfg);$('#wamod').addEventListener('click',e=>{if(e.target.id==='wamod')closeWaCfg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#wamod').classList.contains('on'))closeWaCfg()});
+$('#wa-cfgbtn').addEventListener('click',openWaCfg);
+$('#wa-chats').addEventListener('click',e=>{const b=e.target.closest('[data-wachat]');if(b){waOpenM=true;waOpen(b.dataset.wachat)}});
+$('#wa-back').addEventListener('click',()=>{waOpenM=false;$('#wa').classList.remove('open');renderWa()});
+$('#wa-q').addEventListener('input',e=>{waQ=e.target.value;renderWa()});
+$('#wa-quick').addEventListener('click',e=>{const b=e.target.closest('[data-waq]');if(!b)return;const r=Array.isArray(waCfg.rapidas)?waCfg.rapidas:WA_DEF.rapidas,t=$('#wa-txt');t.value=r[Number(b.dataset.waq)]||'';t.focus();t.dispatchEvent(new Event('input'))});
+$('#wa-txt').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(140,t.scrollHeight+2)+'px'});
+$('#wa-txt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!matchMedia('(max-width:720px)').matches){e.preventDefault();$('#wa-comp').requestSubmit()}});
+$('#wa-comp').addEventListener('submit',async e=>{e.preventDefault();const t=$('#wa-txt'),b=$('#wa-send');if(!t.value.trim()||b.disabled)return;b.disabled=true;if(await waSend(t.value)){t.value='';t.style.height=''}b.disabled=false;renderWa()});
+$('#wa-carta').addEventListener('click',async()=>{const b=$('#wa-carta');b.disabled=true;if(await waSend(waCartaTexto()))toast('Carta enviada');b.disabled=false;renderWa()});
+$('#wa-pedido').addEventListener('click',waCrearPedido);
+$('#t-wa-x').addEventListener('click',()=>setWaPed(null));
+document.addEventListener('visibilitychange',()=>{if(view()==='whatsapp')waMarkRead()});
+
 /* ---------- vistas ---------- */
-const VIEWS=['pedidos','cocina','despacho','caja','cuentas','inventario','menu','sinrol'];
+const VIEWS=['pedidos','cocina','despacho','whatsapp','caja','cuentas','inventario','menu','sinrol'];
 let rol=null,myEmail='';
-const ROLV={admin:['pedidos','cocina','despacho','caja','cuentas','inventario','menu'],mesero:['pedidos','cocina','menu'],cocina:['cocina']};
+const ROLV={admin:['pedidos','cocina','despacho','whatsapp','caja','cuentas','inventario','menu'],mesero:['pedidos','cocina','whatsapp','menu'],cocina:['cocina']};
 const ROLN={admin:'Administrador',mesero:'Mesero',cocina:'Cocina'};
 const allowed=v=>rol?((ROLV[rol]||[]).includes(v)):v==='pedidos';
 function view(){if(db&&!rol)return 'sinrol';const h=location.hash.slice(1),def=rol?(ROLV[rol]||['pedidos'])[0]:'pedidos';return VIEWS.includes(h)&&allowed(h)?h:def}
@@ -1471,6 +1637,7 @@ function render(){
   const nc=orders.filter(o=>o.estado==='nuevo'||o.estado==='preparando').length,nl=orders.filter(o=>o.estado==='listo').length;
   $('#n-coc').hidden=!nc;$('#n-coc').textContent=nc;$('#n-lis').hidden=!nl;$('#n-lis').textContent=nl;
   if(v==='pedidos')renderPOS();if(v==='cocina')renderKDS();if(v==='despacho')renderDesp();if(v==='caja')renderLock();if(v==='inventario'){const ae=document.activeElement;if(!(ae&&ae.closest&&ae.closest('#rc-list')))renderInv()}if(v==='menu')renderMenu();if(v==='cuentas'&&window.CX)window.CX.render();
+  try{waBadge();if(v==='whatsapp')renderWa()}catch(e){console.error(e)}
 }
 
 /* ---------- eventos ---------- */
@@ -1586,7 +1753,7 @@ window.LA53={async start(d,isOwn,email){
   if(owner)rol='admin';
   else{try{const r=await db.doc('roles/'+myEmail).get();const v=r.exists?String(r.data().rol||''):'';rol=ROLV[v]?v:null}catch(e){rol=null}}
   owner=rol==='admin';applyRol();
-  if(rol){subTurno();subMenu();subDomis();subPromos();subInv();if(rol==='admin'&&window.CX)window.CX.start()}
+  if(rol){subTurno();subMenu();subDomis();subPromos();subInv();if(rol==='admin'||rol==='mesero')subWa();if(rol==='admin'&&window.CX)window.CX.start()}
   render();
 }};
 window.LA53X={get db(){return db},get orders(){return orders},get turno(){return turnoAct},get insumos(){return insumos},get email(){return myEmail},get rol(){return rol},
